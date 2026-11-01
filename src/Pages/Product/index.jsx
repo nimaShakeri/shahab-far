@@ -1,7 +1,7 @@
 import { Box, Card, CardActionArea, Container, Typography, Button } from "@mui/material";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import { useNavigate, useParams } from "react-router-dom";
-import { products, categories } from "../../data/products";
+import { products, categories, catalogSpecifications } from "../../data/products";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 export default function Product() {
@@ -12,6 +12,7 @@ export default function Product() {
   const filteredProducts = category ? products.filter((product) => product.category === category) : products;
   const productTitle = (product) => language === "en" ? product.titleEn || product.title : product.title;
   const productDescription = (product) => language === "en" ? product.descriptionEn || product.description : product.description;
+  const familySpecs = (product) => catalogSpecifications[product.category];
 
   return (
     <Container maxWidth="xl" dir={direction} sx={{ py: 5, mt: { xs: 8, sm: 10 }, minHeight: "50vh" }}>
@@ -31,7 +32,12 @@ export default function Product() {
                 <Box className="product-detail-pane" sx={{ flex: "0 0 auto", alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", bgcolor: "#f0faf8", borderInlineEnd: "1px solid #d9efeb", boxSizing: "border-box" }}>
                   <Typography sx={{ color: "#078c83", fontSize: 10, fontWeight: 900, letterSpacing: ".08em", mb: .7 }}>{language === "fa" ? `محصول ${String(product.id).padStart(2, "0")}` : `PRODUCT ${String(product.id).padStart(2, "0")}`}</Typography>
                   <Typography sx={{ fontSize: { xs: 13, md: 15 }, fontWeight: 900, lineHeight: 1.6, overflowWrap: "anywhere", mb: 1 }}>{productTitle(product)}</Typography>
-                  <Typography sx={{ fontSize: { xs: 10, md: 11 }, lineHeight: 1.9, color: "#526466", display: "-webkit-box", WebkitLineClamp: 7, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}>{productDescription(product)}</Typography>
+                  <Typography sx={{ fontSize: { xs: 10, md: 11 }, lineHeight: 1.8, color: "#526466", display: "-webkit-box", WebkitLineClamp: 4, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}>{productDescription(product)}</Typography>
+                  {familySpecs(product) && <Box sx={{ mt: 1, p: 1, borderRadius: 1.5, bgcolor: "rgba(18,169,159,.08)" }}>
+                    <Typography sx={{ fontSize: 10, fontWeight: 900, color: "#087f78", mb: .3 }}>{language === "en" ? "MATERIALS" : "مواد سازنده"}</Typography>
+                    <Typography sx={{ fontSize: 10, lineHeight: 1.6, color: "#526466", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{language === "en" ? familySpecs(product).materialsEn : familySpecs(product).materialsFa}</Typography>
+                    <Typography sx={{ mt: .5, fontSize: 10, fontWeight: 800, color: "#087f78" }}>{language === "en" ? `${familySpecs(product).rows.length} catalogue model(s)` : `${familySpecs(product).rows.length} مدل در کاتالوگ`}</Typography>
+                  </Box>}
                   <Box sx={{ mt: 1.5, display: "flex", alignItems: "center", gap: .5, color: "#078c83", fontSize: 11, fontWeight: 900 }} className="product-open-link">{t("مشاهده جزئیات")} <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} /></Box>
                 </Box>
                 <Box className="product-image-pane" sx={{ position: "relative", flex: "0 0 auto", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", p: 1.5, boxSizing: "border-box", bgcolor: "#fff" }}>

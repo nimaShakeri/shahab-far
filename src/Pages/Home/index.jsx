@@ -20,7 +20,7 @@ import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import PlayCircleOutlineRoundedIcon from "@mui/icons-material/PlayCircleOutlineRounded";
 import RecyclingRoundedIcon from "@mui/icons-material/RecyclingRounded";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { categories, products } from "../../data/products";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -65,6 +65,21 @@ export default function Home() {
   const { language, direction, t } = useLanguage();
   const featuredProducts = products.slice(0, 4);
   const categoryTrackRef = useRef(null);
+  const [heroSlide, setHeroSlide] = useState(0);
+  const heroImages = [
+    // Custom illustrative hero visual: industrial recycling/extrusion line (not a photograph of the client's factory).
+    "/hero/industrial-recycling-line.webp",
+    // Follow with real Shahab Far factory photos for authenticity.
+    "/factory/photo_1_2026-11-01_11-58-08.jpg",
+    "/factory/photo_5_2026-11-01_11-58-08.jpg",
+    "/factory/photo_7_2026-11-01_11-58-08.jpg",
+    "/factory/photo_9_2026-11-01_11-58-08.jpg",
+    "/factory/photo_12_2026-11-01_11-58-08.jpg",
+  ];
+  useEffect(() => {
+    const timer = window.setInterval(() => setHeroSlide((current) => (current + 1) % heroImages.length), 5000);
+    return () => window.clearInterval(timer);
+  }, []);
   const recyclingVideoUrl = "https://www.youtube.com/embed/pkGZF2Y8fgk?rel=0";
 
   // Demo logo placeholders: replace these labels with the real partner names/logos later.
@@ -111,12 +126,16 @@ export default function Home() {
           pt: { xs: 7, md: 10 },
           pb: { xs: 7, md: 11 },
           mt: { xs: "64px", sm: "76px", md: "84px" },
-          background:
-            "radial-gradient(circle at 12% 18%, rgba(18,169,159,.18), transparent 28%), linear-gradient(125deg, #101a1d 0%, #17282c 58%, #20383b 100%)",
+          background: "linear-gradient(100deg, rgba(10,20,23,.96) 0%, rgba(10,20,23,.84) 45%, rgba(10,20,23,.38) 100%)",
           color: "#fff",
           isolation: "isolate",
         }}
       >
+        <Box aria-hidden="true" sx={{ position: "absolute", inset: 0, zIndex: -2, backgroundImage: `url(${heroImages[heroSlide]})`, backgroundSize: "cover", backgroundPosition: "center 48%", transition: "background-image .8s ease" }} />
+        <Box aria-hidden="true" sx={{ position: "absolute", inset: 0, zIndex: -1, background: "linear-gradient(90deg, rgba(10,20,23,.96) 0%, rgba(10,20,23,.86) 43%, rgba(10,20,23,.30) 100%)" }} />
+        <Box aria-hidden="true" sx={{ position: "absolute", bottom: 22, right: { xs: 20, md: 48 }, zIndex: 1, display: "flex", gap: 1 }}>
+          {heroImages.map((src, index) => <Box key={src} component="button" onClick={() => setHeroSlide(index)} aria-label={`Slide ${index + 1}`} sx={{ width: index === heroSlide ? 28 : 8, height: 8, border: 0, borderRadius: 99, p: 0, cursor: "pointer", bgcolor: index === heroSlide ? "#65d6cc" : "rgba(255,255,255,.55)", transition: "all .25s" }} />)}
+        </Box>
         <Box
           aria-hidden="true"
           sx={{
