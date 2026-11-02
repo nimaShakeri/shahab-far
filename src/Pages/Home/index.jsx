@@ -83,38 +83,41 @@ export default function Home() {
   const recyclingVideoUrl = "https://www.youtube.com/embed/pkGZF2Y8fgk?rel=0";
 
   // Demo logo placeholders: replace these labels with the real partner names/logos later.
-  const partners = [
-    { mark: "01", name: "نام شرکت همکار ۱" },
-    { mark: "02", name: "نام شرکت همکار ۲" },
-    { mark: "03", name: "نام شرکت همکار ۳" },
-    { mark: "04", name: "نام شرکت همکار ۴" },
-    { mark: "05", name: "نام شرکت همکار ۵" },
-    { mark: "06", name: "نام شرکت همکار ۶" },
-  ];
+ const partners = [
+  { mark: "01", name: "شرکت پپسی" },
+  { mark: "02", name: "شرکت همکار ۲" },
+  { mark: "03", name: "شرکت همکار ۳" },
+  { mark: "04", name: "شرکت همکار ۴" },
+  { mark: "05", name: "شرکت همکار ۵" },
+  { mark: "06", name: "شرکت همکار ۶" },
+];
 
-  useEffect(() => {
+  const scrollCategories = (stepDirection) => {
     const track = categoryTrackRef.current;
-    if (!track) return undefined;
-    let frame;
-    let previousTime = 0;
-    const speed = 70; // pixels per second; faster continuous movement
-    const animate = (time) => {
-      if (previousTime && !track.matches(":hover") && !track.contains(document.activeElement)) {
-        const elapsed = Math.min(time - previousTime, 40);
-        // Categories are duplicated for a seamless loop. Keep scrollLeft in the
-        // first copy, then wrap to the matching point in the second copy.
-        const loopWidth = track.scrollWidth / 2;
-        if (loopWidth > track.clientWidth) {
-          track.scrollLeft += (speed * elapsed) / 1000;
-          if (track.scrollLeft >= loopWidth) track.scrollLeft -= loopWidth;
-        }
-      }
-      previousTime = time;
-      frame = window.requestAnimationFrame(animate);
-    };
-    frame = window.requestAnimationFrame(animate);
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
+    if (!track) return;
+
+    const firstCard = track.querySelector(".MuiCard-root");
+    if (!firstCard) return;
+
+    const cardWidth = firstCard.getBoundingClientRect().width;
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+    const step = cardWidth + gap;
+
+    // The category list is rendered twice, so use the second copy as
+    // the seamless-loop boundary when the user reaches either end.
+    const secondCopy = track.children[categories.length];
+    const loopWidth = secondCopy ? secondCopy.offsetLeft : 0;
+    const current = track.scrollLeft;
+
+    if (stepDirection > 0 && loopWidth > 0 && current >= loopWidth - step) {
+      track.scrollLeft = 0;
+    } else if (stepDirection < 0 && loopWidth > 0 && current <= 1) {
+      track.scrollLeft = loopWidth;
+    }
+
+    track.scrollBy({ left: stepDirection * step, behavior: "smooth" });
+  };
 
   return (
     <Box dir={direction} sx={{ bgcolor: "#fff", color: ink, overflow: "hidden" }}>
@@ -352,26 +355,14 @@ export default function Home() {
               align={direction === "rtl" ? "right" : "left"}
             />
             <Stack direction="row" dir="ltr" spacing={1} sx={{ flexShrink: 0, alignSelf: { xs: direction === "rtl" ? "flex-start" : "flex-end", sm: "auto" } }}>
-              <IconButton aria-label={t("حرکت به دسته‌های قبلی")} onClick={() => {
-                const track = categoryTrackRef.current;
-                if (!track) return;
-                const loopWidth = track.scrollWidth / 2;
-                if (track.scrollLeft <= 1) track.scrollLeft = loopWidth;
-                track.scrollBy({ left: -330, behavior: "smooth" });
-              }} sx={{ width: 44, height: 44, border: "1px solid #d6e6e4", bgcolor: "#fff", color: accent, "&:hover": { bgcolor: "#e8f8f6", borderColor: accent } }}><ChevronLeftRoundedIcon /></IconButton>
-              <IconButton aria-label={t("حرکت به دسته‌های بعدی")} onClick={() => {
-                const track = categoryTrackRef.current;
-                if (!track) return;
-                const loopWidth = track.scrollWidth / 2;
-                if (track.scrollLeft >= loopWidth - track.clientWidth) track.scrollLeft = 0;
-                track.scrollBy({ left: 330, behavior: "smooth" });
-              }} sx={{ width: 44, height: 44, border: "1px solid #d6e6e4", bgcolor: "#fff", color: accent, "&:hover": { bgcolor: "#e8f8f6", borderColor: accent } }}><ChevronRightRoundedIcon /></IconButton>
+              <IconButton aria-label={t("حرکت به دسته‌های قبلی")} onClick={() => scrollCategories(-1)} sx={{ width: 44, height: 44, border: "1px solid #d6e6e4", bgcolor: "#fff", color: accent, "&:hover": { bgcolor: "#e8f8f6", borderColor: accent } }}><ChevronLeftRoundedIcon /></IconButton>
+              <IconButton aria-label={t("حرکت به دسته‌های بعدی")} onClick={() => scrollCategories(1)} sx={{ width: 44, height: 44, border: "1px solid #d6e6e4", bgcolor: "#fff", color: accent, "&:hover": { bgcolor: "#e8f8f6", borderColor: accent } }}><ChevronRightRoundedIcon /></IconButton>
             </Stack>
           </Box>
 
-          <Box ref={categoryTrackRef} className="category-carousel-track" sx={{ display: "flex", gap: { xs: 1.8, md: 2.5 }, mt: 4, pb: 2, overflowX: "auto", scrollBehavior: "auto", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" }, direction: "ltr", px: .5, pt: .5 }}>
+          <Box ref={categoryTrackRef} className="category-carousel-track" sx={{ display: "flex", flexWrap: "nowrap", gap: { xs: 1.8, md: 2.5 }, mt: 4, pb: 2, overflowX: "auto", overflowY: "hidden", scrollBehavior: "auto", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" }, direction: "ltr", px: .5, pt: .5, scrollSnapType: "x proximity" }}>
             {[...categories, ...categories].map((category, index) => (
-              <Card key={`${category.slug}-${index}`} elevation={0} sx={{ flex: { xs: "0 0 82%", sm: "0 0 44%", md: "0 0 31.5%" }, minWidth: 0, border: "1px solid #e1eceb", borderRadius: 4, overflow: "hidden", bgcolor: "#fff", transition: "transform .25s ease, box-shadow .25s ease, border-color .25s ease", "&:hover": { transform: "translateY(-5px)", borderColor: "rgba(18,169,159,.55)", boxShadow: "0 18px 42px rgba(20,52,55,.1)" } }}>
+              <Card key={`${category.slug}-${index}`} elevation={0} sx={{ flex: { xs: "0 0 82%", sm: "0 0 44%", md: "0 0 31.5%" }, minWidth: 0, scrollSnapAlign: "start", border: "1px solid #e1eceb", borderRadius: 4, overflow: "hidden", bgcolor: "#fff", transition: "transform .25s ease, box-shadow .25s ease, border-color .25s ease", "&:hover": { transform: "translateY(-5px)", borderColor: "rgba(18,169,159,.55)", boxShadow: "0 18px 42px rgba(20,52,55,.1)" } }}>
                 <CardActionArea onClick={() => navigate(`/products/${category.slug}`)} sx={{ height: "100%" }}>
                   <Box sx={{ height: { xs: 195, md: 220 }, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden", background: index % 2 === 0 ? "radial-gradient(circle at 50% 45%, #e1f5f2, #f7fbfa 70%)" : "radial-gradient(circle at 50% 45%, #eaf0f0, #f8fafa 70%)", p: 2.5 }}>
                     <Box aria-hidden="true" sx={{ position: "absolute", width: 155, height: 155, borderRadius: "50%", border: "1px solid rgba(18,169,159,.12)", boxShadow: "0 0 0 20px rgba(18,169,159,.035), 0 0 0 40px rgba(18,169,159,.025)" }} />
@@ -426,41 +417,110 @@ export default function Home() {
         </Container>
       </Box>
 
-      {/* Partner companies: replace demo labels with confirmed partner names/logos. */}
-      <Box component="section" sx={{ py: { xs: 6, md: 8 }, overflow: "hidden", bgcolor: "#fff", borderBottom: "1px solid #edf2f1" }}>
+      {/* Partner companies: fixed, centered rows (3 + 2 + 1). */}
+      <Box
+        component="section"
+        sx={{
+          py: { xs: 6, md: 8 },
+          bgcolor: "#fff",
+          borderBottom: "1px solid #edf2f1",
+        }}
+      >
         <Container maxWidth="lg">
           <Box sx={{ textAlign: "center", mb: 3.5 }}>
             <Typography sx={{ color: accent, fontWeight: 900, fontSize: 14, mb: 1 }}>
               {t("شبکه همکاری صنعتی")}
             </Typography>
-            <Typography component="h2" sx={{ fontSize: { xs: 25, md: 32 }, fontWeight: 900, color: ink }}>
+            <Typography
+              component="h2"
+              sx={{ fontSize: { xs: 25, md: 32 }, fontWeight: 900, color: ink }}
+            >
               {t("همکاران تجاری ما")}
             </Typography>
             <Typography sx={{ color: muted, fontSize: 13, mt: 1.2 }}>
               {t("جایگاه‌های نمونه؛ نام یا لوگوی شرکای واقعی را بعداً جایگزین کنید.")}
             </Typography>
           </Box>
-          <Box className="partner-marquee" aria-label={t("اسلایدر همکاران تجاری")}>
-            <Box className="partner-marquee-track" dir="ltr">
-              {[0, 1].map((copy) => (
-                <Box
-                  key={`partner-group-${copy}`}
-                  className="partner-marquee-group"
-                  aria-hidden={copy === 1 ? "true" : undefined}
-                  dir="ltr"
-                >
-                  {partners.map((partner) => (
-                    <Box key={`${copy}-${partner.mark}`} className="partner-logo-card" dir={direction}>
-                      <Box className="partner-logo-mark" aria-hidden="true">{partner.mark}</Box>
-                      <Typography sx={{ fontWeight: 800, fontSize: { xs: 12, sm: 14 }, whiteSpace: "nowrap" }}>
-                        {t(partner.name)}
-                      </Typography>
+
+          <Stack spacing={2}>
+            {[
+              partners.slice(0, 3),
+              partners.slice(3, 5),
+              partners.slice(5, 6),
+            ].map((row, rowIndex) => (
+              <Box
+                key={`partner-row-${rowIndex}`}
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "stretch",
+                  flexWrap: "wrap",
+                  gap: { xs: 1.5, sm: 2.5 },
+                }}
+              >
+                {row.map((partner) => (
+                  <Box
+                    key={partner.mark}
+                    dir={direction}
+                    sx={{
+                      width: {
+                        xs: "calc(50% - 8px)",
+                        sm: "calc((100% - 40px) / 3)",
+                      },
+                      maxWidth: 280,
+                      minHeight: { xs: 88, sm: 104 },
+                      boxSizing: "border-box",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 1.5,
+                      p: 2,
+                      border: "1px solid #e3edec",
+                      borderRadius: 3,
+                      bgcolor: "#fff",
+                      color: ink,
+                      boxShadow: "0 5px 18px rgba(20,52,55,.035)",
+                      transition: "border-color .2s ease, transform .2s ease, box-shadow .2s ease",
+                      "&:hover": {
+                        borderColor: accent,
+                        transform: "translateY(-3px)",
+                        boxShadow: "0 12px 26px rgba(20,52,55,.08)",
+                      },
+                    }}
+                  >
+                    <Box
+                      aria-hidden="true"
+                      sx={{
+                        width: 42,
+                        height: 42,
+                        flexShrink: 0,
+                        display: "grid",
+                        placeItems: "center",
+                        borderRadius: 2,
+                        bgcolor: "#e8f7f5",
+                        color: accent,
+                        fontSize: 13,
+                        fontWeight: 900,
+                      }}
+                    >
+                      {partner.mark}
                     </Box>
-                  ))}
-                </Box>
-              ))}
-            </Box>
-          </Box>
+                    <Typography
+                      sx={{
+                        fontWeight: 800,
+                        fontSize: { xs: 12, sm: 14 },
+                        textAlign: "center",
+                        whiteSpace: "normal",
+                        lineHeight: 1.8,
+                      }}
+                    >
+                      {t(partner.name)}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+            ))}
+          </Stack>
         </Container>
       </Box>
 
@@ -740,3 +800,4 @@ function SectionHeading({ eyebrow, title, description, align = "center" }) {
     </Box>
   );
 }
+  
