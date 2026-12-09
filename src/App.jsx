@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Box, CssBaseline, ThemeProvider } from "@mui/material";
 import { Navbar, Footer } from "./Components";
-import { Product, ProductDetail, Home, About } from "./Pages";
+import { Product, ProductDetail, Home, About, News } from "./Pages";
 import theme from "./Them";
 import { LanguageProvider } from "./i18n/LanguageContext";
 
@@ -20,6 +20,7 @@ export default function App() {
               <Route path="/products/:category" element={<Product />} />
               <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/about" element={<About />} />
+              <Route path="/news" element={<News />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Box>

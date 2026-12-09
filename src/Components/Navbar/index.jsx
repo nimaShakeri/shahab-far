@@ -10,7 +10,7 @@ import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownR
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { categories } from "../../data/products";
+import { categories, products } from "../../data/products";
 
 const accent = "#36c7b8";
 
@@ -25,6 +25,7 @@ export default function Navbar() {
     { title: t("صفحه اصلی"), link: "/" },
     { title: t("محصولات"), link: "/shop", categories: true },
     { title: t("درباره ما"), link: "/about" },
+    { title: t("اخبار"), link: "/news" },
   ];
   const cancelClose = () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
@@ -108,10 +109,10 @@ export default function Navbar() {
             </Box>
             <Divider sx={{ borderColor: "rgba(255,255,255,.1)", my: 2 }} />
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" }, gap: 1 }}>
-              {categories.map((category, index) => (
+              {categories.map((category) => (
                 <MenuItem key={category.slug} component={RouterLink} to={`/products/${category.slug}`} onClick={handleClose} sx={{ minHeight: 66, whiteSpace: "normal", textAlign: direction === "rtl" ? "right" : "left", borderRadius: 2, border: "1px solid rgba(255,255,255,.07)", bgcolor: "rgba(255,255,255,.035)", transition: "all .2s ease", "&:hover": { bgcolor: "rgba(54,199,184,.09)", borderColor: "rgba(54,199,184,.45)", transform: "translateY(-2px)" } }}>
                   <Box sx={{ display: "flex", alignItems: "center", width: "100%", gap: 1.5 }}>
-                    <Box sx={{ width: 42, height: 42, flexShrink: 0, display: "grid", placeItems: "center", borderRadius: 2, bgcolor: "rgba(54,199,184,.1)" }}><Box component="img" src={["/product1-removebg-preview.png", "/product7-removebg-preview.png", "/product9-removebg-preview.png", "/product12-removebg-preview.png", "/product14-removebg-preview.png"][index % 5]} alt="" sx={{ width: "90%", height: "90%", objectFit: "contain" }} /></Box>
+                    <Box sx={{ width: 42, height: 42, flexShrink: 0, display: "grid", placeItems: "center", borderRadius: 2, bgcolor: "rgba(54,199,184,.1)" }}><Box component="img" src={products.find((product) => product.category === category.slug)?.image || "/product1-removebg-preview.png"} alt="" sx={{ width: "90%", height: "90%", objectFit: "contain" }} /></Box>
                     <Box sx={{ flex: 1 }}><Typography sx={{ fontSize: 14, fontWeight: 800, lineHeight: 1.8 }}>{categoryTitle(category)}</Typography><Typography sx={{ color: "#8fa2a3", fontSize: 11 }}>{language === "fa" ? "مشاهده محصولات این گروه" : "Explore this product range"}</Typography></Box>
                     <ArrowOutwardRoundedIcon sx={{ fontSize: 17, color: accent }} />
                   </Box>
