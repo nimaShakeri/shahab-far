@@ -2,11 +2,11 @@
 
 export const categories = [
   {
-    title: "قرقره‌های سیم‌لکی",
+    title: "قرقره‌های سیم‌لاکی",
     slug: "gargare-sim-laki",
   },
   {
-    title: "قرقره‌های سالونی سیم و کابل",
+    title: "قرقره‌های سالنی سیم و کابل",
     slug: "gargare-saloni",
   },
   {
@@ -14,13 +14,21 @@ export const categories = [
     slug: "gargare-mahsouli",
   },
   {
-    title: "قرقره‌های رنژه",
+    title: "قرقره‌های رانژه",
     slug: "gargare-ranje",
   },
   {
     title: "سبد و جعبه‌های صنعتی",
     slug: "industrial-baskets-boxes",
   },
+   {
+    title: "سطل زباله",
+    slug: "trashkan",
+  },
+   {
+    title: "کونیک و کانتین",
+    slug: "konik",
+  }
 ];
 
 export const products = [
@@ -30,7 +38,7 @@ export const products = [
     description:
       "نوع: 700-550، مواد سازنده: HDPE، سبک و قابل حمل، مناسب انواع سیم و کابل، تولیدشده با مواد درجه یک بادی و مطابق استاندارد جهانی.",
     image: "/product1-removebg-preview.png",
-    category: "gargare-sim-laki",
+    category: "gargare-mahsouli",
   },
   {
     id: 2,
@@ -38,7 +46,7 @@ export const products = [
     description:
       "نوع: 220، مواد سازنده: PE, PS، وزن: 220gr، قابل تولید با جنس درخواستی مشتری، مناسب انواع سیم و کابل و ساخته‌شده از مواد درجه یک.",
     image: "/product2-removebg-preview.png",
-    category: "gargare-sim-laki",
+    category: "gargare-ranje",
   },
   {
     id: 3,
@@ -46,7 +54,7 @@ export const products = [
     description:
       "مدل: 200C، مواد سازنده: PE, PS، وزن: 330gr، قابل تولید با جنس درخواستی مشتری، مناسب انواع سیم و کابل.",
     image: "/product3-removebg-preview.png",
-    category: "gargare-sim-laki",
+    category: "gargare-ranje",
   },
   {
     id: 4,
@@ -54,7 +62,7 @@ export const products = [
     description:
       "نوع: 430-500، وزن: 4700gr، مواد سازنده: HDPE، سبک و قابل حمل، مناسب انواع سیم و کابل.",
     image: "/product4-removebg-preview.png",
-    category: "gargare-sim-laki",
+    category: "gargare-mahsouli",
   },
   {
     id: 5,
@@ -62,7 +70,7 @@ export const products = [
     description:
       "نوع: 400E، بوش پلاستیکی: 3100، مواد سازنده: ABS-PS.",
     image: "/product5-removebg-preview.png",
-    category: "gargare-sim-laki",
+    category: "gargare-saloni",
   },
   {
     id: 6,
@@ -70,96 +78,90 @@ export const products = [
     description:
       "نوع: 400-300، وزن: 1800gr، مواد سازنده: HDPE.",
     image: "/product6-removebg-preview.png",
-    category: "gargare-sim-laki",
+    category: "gargare-mahsouli",
   },
   {
     id: 7,
-    title: "محصول هفتم",
-    description: "توضیحات محصول هفتم",
+    title: "G0 86",
+    description: "مناسب جهت انواع سیم لاکی و کابل طول های l1وl2قابل تغییر است",
     image: "/product7-removebg-preview.png",
     category: "gargare-saloni",
   },
   {
     id: 8,
-    title: "محصول هشتم",
-    description: "توضیحات محصول هشتم",
+    title: "G0 86",
+    description: "مناسب جهت انواع سیم لاکی و کابل طول های l1وl2قابل تغییر است",
     image: "/product8-removebg-preview.png",
     category: "gargare-saloni",
   },
   {
     id: 9,
-    title: "محصول نهم",
-    description: "توضیحات محصول نهم",
+    title: "G0 98",
+    description: "مناسب جهت انواع سیم لاکی و کابل طول های l1وl2قابل تغییر است",
     image: "/product9-removebg-preview.png",
-    category: "gargare-mahsouli",
-  },
-  {
-    id: 11,
-    title: "محصول یازدهم",
-    description: "توضیحات محصول یازدهم",
-    image: "/product11-removebg-preview.png",
-    category: "gargare-mahsouli",
-  },
-  {
-    id: 12,
-    title: "محصول دوازدهم",
-    description: "توضیحات محصول دوازدهم",
-    image: "/product12-removebg-preview.png",
-    category: "gargare-ranje",
-  },
-  {
-    id: 13,
-    title: "محصول سیزدهم",
-    description: "توضیحات محصول سیزدهم",
-    image: "/product13-removebg-preview.png",
-    category: "gargare-ranje",
-  },
-  {
-    id: 14,
-    title: "محصول چهاردهم",
-    description: "توضیحات محصول چهاردهم",
-    image: "/product14-removebg-preview.png",
-    category: "industrial-baskets-boxes",
-  },
-  {
-    id: 15,
-    title: "محصول پانزدهم",
-    description: "توضیحات محصول پانزدهم",
-    image: "/product15-removebg-preview.png",
-    category: "industrial-baskets-boxes",
-  },
-  {
-    id: 16,
-    title: "محصول شانزدهم",
-    description: "توضیحات محصول شانزدهم",
-    image: "/product16-removebg-preview.png",
-    category: "industrial-baskets-boxes",
-  },
-  {
-    id: 17,
-    title: "محصول هفدهم",
-    description: "توضیحات محصول هفدهم",
-    image: "/product17-removebg-preview.png",
     category: "gargare-saloni",
   },
   {
+    id: 11,
+    title: "سطل زباله",
+    description: "عرض:27,طول:37,ارتفاع:50",
+    image: "/product11-removebg-preview.png",
+    category: "trashkan",
+  },
+  {
+    id: 12,
+    title: "G083",
+    description: "وزن:1850گرم,سایز:30کیلو گرم,داخلی:51*32*25.5cm",
+    image: "/product12-removebg-preview.png",
+    category: "industrial-baskets-boxes",
+  },
+  {
+    id: 13,
+    title: "G084",
+    description: "وزن:2350گرم,سایز:35,داخلی:26*36*50.5",
+    image: "/product13-removebg-preview.png",
+    category: "industrial-baskets-boxes",
+  },
+  {
+    id: 14,
+    title: "G0 49",
+    description: "مناسب جهت انواع سیم لاکی,تغییر رنگ و نوع جنس",
+    image: "/product14-removebg-preview.png",
+    category: "gargare-sim-laki",
+  },
+  {
+    id: 15,
+    title: "G0 87",
+    description: "مناسب جهت انواع سیم لاکی,تغییر رنگ و نوع جنس",
+    image: "/product15-removebg-preview.png",
+    category: "konik",
+  },
+  {
+    id: 16,
+    title: "G0 90",
+    description: "مناسب جهت انواع سیم لاکی,تغییر رنگ و نوع جنس",
+    image: "/product16-removebg-preview.png",
+    category: "gargare-sim-laki",
+  },
+  
+{
+    id: 17,
+    title: "G0 68",
+    description: "مناسب جهت انواع سیم لاکی,تغییر رنگ و نوع جنس",
+    image: "/product17-removebg-preview.png",
+    category: "konik",
+  },
+  {
     id: 18,
-    title: "محصول هجدهم",
-    description: "توضیحات محصول هجدهم",
+    title: "G0 52",
+    description: "مناسب جهت انواع سیم لاکی,تغییر رنگ و نوع جنس",
     image: "/product18-removebg-preview.png",
-    category: "gargare-mahsouli",
+    category: "gargare-sim-laki",
   },
   {
     id: 19,
-    title: "محصول نوزدهم",
-    description: "توضیحات محصول نوزدهم",
-    image: "/product19-removebg-preview.png",
-    category: "gargare-ranje",
-  },
-  {
-    id: 20,
-    title: "محصول بیستم",
-    description: "توضیحات محصول بیستم",
+    title: "G0 68",
+    description: "مناسب جهت انواع سیم لاکی,تغییر رنگ و نوع جنس",
     image: "/product20-removebg-preview.png",
     category: "industrial-baskets-boxes",
   },
@@ -205,31 +207,33 @@ export const catalogSpecifications = {
     materialsEn: "HIPE (high-impact polystyrene) and ABS. Material type and colour may be changed by order.",
     usageFa: "مناسب انواع سیم لاکی؛ تولید با مواد باکیفیت و مطابق استانداردهای جهانی.",
     usageEn: "Suitable for various types of enamelled wire; manufactured with quality materials to international standards.",
-    columns: ["Type", "Weight", "e1", "s", "L2", "L1", "d6", "d5", "d4", "d3", "d2", "d1"],
+    columns: ["Code","Type", "Weight in gram", "e1", "t1", "L2", "L1","d16","d6", "d5", "d4", "d2", "d1"],
     rows: [
-      ["100K", "90", "20", "20", "80", "100", "2", "7", "24", "16", "63", "100"],
-      ["125E", "164±4", "20", "25", "100", "125", "3", "7", "24", "16", "80", "125"],
-      ["160K", "204", "32", "32", "128", "160", "3", "13", "34", "22", "100", "160"],
-      ["160E", "251±5", "32", "32", "128", "160", "3", "13", "34", "22", "100", "160"],
-      ["200K", "480", "32", "40", "160", "200", "3", "13", "34", "22", "125", "200"],
-      ["200E", "445±9", "32", "40", "160", "200", "3", "13", "34", "22", "125", "200"],
-      ["250K", "267", "32", "40", "160", "200", "4", "13", "34", "22", "160", "250"],
-      ["250E", "689±11", "32", "40", "160", "200", "4", "13", "34", "22", "160", "250"],
-      ["355E", "1569±30", "80", "40", "160", "200", "5", "26", "60", "40", "224", "355"],
+      ["G044","E125", "97", "20", "22", "80",   "100", "24", "2", "7", "16", "63",  " 100"],
+      ["G045","K160", "170", "20", "25", "100", "125", "24", "3", "7", "16", "80",   "125"],
+      ["G047","K100", "350", "32", "28", "128", "160", "34", "3", "13", "22", "100", "160"],
+      ["G046","E160", "280", "32", "28", "128", "160", "34", "3", "13", "22", "100", "160"],
+      ["G089","K200", "600", "32", "32", "160", "200", "34", "3", "13", "22", "125", "200"],
+      ["G049","E200", "460", "32", "32", "160", "200", "34", "3", "13", "22", "125", "200"],
+      ["G090","K250", "1050","32", "36", "160", "200", "34", "4", "13", "22", "160", "250"],
+      ["G051","E250", "680", "32", "36", "160", "200", "34", "4", "13", "22", "160", "250"],
+      ["G052","E355", "1500", "80", "50","160", "200", "60", "5", "26", "36", "224", "355"],
     ],
   },
   "gargare-saloni": {
-    heading: "قرقره‌های سالونی / Salon Reels",
+    heading: "قرقره‌های سالنی / Salon Reels",
     materialsFa: "HIPE و ABS؛ رنگ و نوع مواد اولیه قابل تغییر با سفارش است.",
     materialsEn: "HIPE and ABS; material type and colour can be changed on request.",
     usageFa: "برای کاربردهای سیم لاکی و قرقره‌های صنعتی؛ ابعاد بر اساس جدول کاتالوگ.",
     usageEn: "For enamelled-wire and industrial reel applications; dimensions are listed in the supplied catalogue.",
-    columns: ["Type", "Weight", "Combination reel", "S", "L1", "D15", "D14", "D5", "D4", "D3", "D2", "D1"],
+    columns: ["Code","Type", "Weight-plasticbosh","Weight-ironbosh", "S", "L1", "L2","D3", "D2", "D1","Possible-Materials"],
     rows: [
-      ["160A", "300±6", "6KG", "15", "190", "90.4", "140", "22", "90", "32", "100", "160"],
-      ["200A", "564±11", "12KG", "15", "230", "98", "180", "22", "100", "34", "110", "200"],
-      ["250A", "1560±31", "45KG", "32.5", "400", "140", "236", "100", "140", "106", "160", "250"],
-      ["315A", "2778", "90KG", "37.5", "500", "180", "300", "100", "180", "106", "200", "315"],
+      ["G100","400E", "3060","...", "18", "340", "300", "56", "125", "400","ABS-PS"],
+      ["G100","400E", "3100","...", "18", "340", "300", "32", "125", "400","ABS-PS"],
+      ["G086","500E", "5000","...", "20", "335", "335", "127", "250", "500","ABS-PS"],
+      ["G086","500E", "...","7600", "20", "335", "335", "56", "250", "500","ABS-PS"],
+      ["G098","630E", "18000","...", "20", "420","380","127", "315", "630","ABS-PS"],
+      ["G098","630E", "...","19000", "20", "420","380","56", "315", "630","ABS-PS"],
     ],
   },
   "gargare-mahsouli": {
@@ -248,12 +252,12 @@ export const catalogSpecifications = {
     ],
   },
   "gargare-ranje": {
-    heading: "قرقره‌های رنژه / Ranget Reels",
+    heading: "قرقره‌های رانژه / Ranget Reels",
     materialsFa: "LDPE؛ سبک و قابل حمل. رنگ و نوع مواد می‌تواند با سفارش تغییر کند.",
     materialsEn: "LDPE; lightweight and portable. Material type and colour may be changed by order.",
     usageFa: "مناسب انواع سیم و کابل؛ تولید با مواد LDPE باکیفیت.",
     usageEn: "Suitable for various wire and cable types; made from quality LDPE.",
-    columns: ["Type", "Weight Grade 2", "Weight Grade 1", "S", "L2", "L1", "d3", "d2", "d1"],
+    columns: ["Code","Type", "Weight Grade 2", "Weight Grade 1", "S", "L2", "L1", "d3", "d2", "d1"],
     rows: [
       ["400B", "2480±80", "2300±80", "28", "288", "344", "69", "123", "380"],
       ["500B", "4650±80", "4340±120", "28", "430", "486", "69", "150", "500"],
@@ -261,15 +265,7 @@ export const catalogSpecifications = {
       ["400R", "1380±30", "—", "23", "300", "346", "57", "114", "400"],
     ],
   },
-  "industrial-baskets-boxes": {
-    heading: "سبد و جعبه‌های صنعتی / Industrial Containers",
-    materialsFa: "در کاتالوگ برای مدل CON315 وزن ۳۳۷۰ گرم، ضخامت دیواره ۳٫۵ میلی‌متر و اجزای جداگانه ثبت شده است.",
-    materialsEn: "The catalogue lists CON315 at 3370 g, with 3.5 mm wall thickness and component weights specified below.",
-    usageFa: "اطلاعات فنی موجود در فایل ارائه‌شده برای مدل CON315 است؛ برای سایر مدل‌ها باید مشخصات تأیید شود.",
-    usageEn: "The supplied presentation provides technical data for CON315; specifications for other models should be confirmed.",
-    columns: ["Type", "Weight", "Wall thickness", "Head", "Floor", "Cover", "d4", "h2", "d3", "d2", "h1", "d1"],
-    rows: [["CON315", "3370", "3.5 mm", "40 g", "1000 g", "2850 g", "100 mm", "47 mm", "346 mm", "362 mm", "572 mm", "376 mm"]],
-  },
+ 
 };
 
 // Product-specific drawing assignments. Only attach a drawing when the product's model can be linked to the model shown in the supplied presentation.

@@ -1,4 +1,4 @@
-import { Box, Card, CardActionArea, Container, Typography, Button } from "@mui/material";
+import { Box, Card, CardActionArea, Container, Typography } from "@mui/material";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import { useNavigate, useParams } from "react-router-dom";
 import { products, categories, catalogSpecifications } from "../../data/products";
